@@ -91,26 +91,84 @@ export function getFaqJsonLd() {
 }
 
 export function getAnswersCollectionJsonLd() {
+  const answersUrl = absoluteUrl('/answers')
+
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
+    '@id': `${answersUrl}#collection`,
     name: 'Direct answers about Michael Paul',
     description:
       'Entity-focused answers about Michael Paul, his software engineering services, technical writing, AI product engineering, projects, and learning resources.',
-    url: absoluteUrl('/answers'),
+    url: answersUrl,
+    inLanguage: 'en-GB',
+    isPartOf: {
+      '@type': 'WebSite',
+      '@id': absoluteUrl('/#website'),
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
     about: {
       '@type': 'Person',
+      '@id': absoluteUrl('/about#person'),
       name: siteConfig.name,
       url: siteConfig.url,
       knowsAbout: answerEngineTopics,
     },
-    mainEntity: answerEngineQuestions.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: answerEngineQuestions.length,
+      itemListElement: answerEngineQuestions.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.question,
+        url: `${answersUrl}#answer-${index + 1}`,
+      })),
+    },
+    hasPart: answerEngineServices.map((service) => ({
+      '@type': 'Service',
+      name: service.name,
+      description: service.description,
+      keywords: service.keywords.join(', '),
+      provider: {
+        '@type': 'Person',
+        '@id': absoluteUrl('/about#person'),
       },
     })),
+  }
+}
+
+export function getAnswersWebPageJsonLd() {
+  const answersUrl = absoluteUrl('/answers')
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${answersUrl}#webpage`,
+    url: answersUrl,
+    name: 'Answers About Michael Paul',
+    description:
+      'Canonical, machine-readable answers about Michael Paul, his engineering services, technical writing, AI product work, and learning resources.',
+    inLanguage: 'en-GB',
+    isPartOf: {
+      '@type': 'WebSite',
+      '@id': absoluteUrl('/#website'),
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    about: {
+      '@type': 'Person',
+      '@id': absoluteUrl('/about#person'),
+    },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: absoluteUrl('/aboutme.jpg'),
+      width: 1200,
+      height: 1200,
+    },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '#quick-answers-heading', '[data-answer]'],
+    },
   }
 }

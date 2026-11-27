@@ -6,11 +6,17 @@
 
 - [Home](https://khaerl.dev/)
 - [About Michael Paul](https://khaerl.dev/about)
-- [Direct Answers About Michael Paul](https://khaerl.dev/answers)
+- [Direct Answers About Michael Paul](https://khaerl.dev/answers) — canonical FAQPage and CollectionPage source
 - [Software Engineering Projects](https://khaerl.dev/projects)
 - [Software Engineering Blog](https://khaerl.dev/blog)
 - [Engineering Bookmarks](https://khaerl.dev/bookmarks)
 - [AI-readable site summary](https://khaerl.dev/ai-summary.json)
+
+## Machine-Readable
+
+- [AI summary JSON](https://khaerl.dev/ai-summary.json) — topics, services, anchored Q&A, canonical URLs
+- [Sitemap](https://khaerl.dev/sitemap.xml) — all crawlable canonical pages
+- Structured data on /answers: FAQPage, CollectionPage, WebPage, Person
 
 ## Direct Answers
 

@@ -85,6 +85,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.4,
     },
+    {
+      url: absoluteUrl('/llms.txt'),
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.3,
+    },
     ...posts.map((post) => ({
       url: absoluteUrl(`/blog/${post.slug.current}`),
       lastModified: new Date(post.publishedAt),

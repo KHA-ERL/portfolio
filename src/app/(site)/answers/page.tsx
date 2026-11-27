@@ -7,6 +7,7 @@ import {
   answerEngineServices,
   answerEngineTopics,
   getAnswersCollectionJsonLd,
+  getAnswersWebPageJsonLd,
   getFaqJsonLd,
 } from '@/lib/answer-engine'
 import { absoluteUrl, getJsonLd, personJsonLd, siteConfig } from '@/lib/site'
@@ -15,8 +16,33 @@ export const metadata: Metadata = {
   title: 'Answers About Michael Paul',
   description:
     'Direct answers about Michael Paul, including software engineering services, DevOps work, AI product engineering, technical writing, projects, and learning resources.',
+  keywords: [
+    'Michael Paul',
+    'software engineer',
+    'DevOps engineer',
+    'technical writer',
+    'AI product engineer',
+    'backend systems',
+    'cloud infrastructure',
+  ],
   alternates: {
     canonical: '/answers',
+    types: {
+      'application/json': '/ai-summary.json',
+      'text/plain': '/llms.txt',
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
   },
   openGraph: {
     type: 'website',
@@ -32,6 +58,13 @@ export const metadata: Metadata = {
         alt: 'Michael Paul',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Answers About Michael Paul',
+    description:
+      'Entity-focused answers about Michael Paul, his engineering services, projects, writing, and AI product work.',
+    images: [absoluteUrl('/aboutme.jpg')],
   },
 }
 
@@ -49,6 +82,10 @@ export default function AnswersPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: getJsonLd(getAnswersCollectionJsonLd()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: getJsonLd(getAnswersWebPageJsonLd()) }}
       />
 
       <Breadcrumbs items={[{ label: 'Answers', href: '/answers' }]} />
@@ -77,9 +114,20 @@ export default function AnswersPage() {
         </h2>
 
         <div className="space-y-8">
-          {answerEngineQuestions.map((item) => (
-            <article key={item.question} className="pb-6" style={{ borderBottom: '1px solid var(--border)' }}>
-              <h3 className="text-xl font-bold mb-3" style={{ color: 'var(--text)' }}>
+          {answerEngineQuestions.map((item, index) => (
+            <article
+              key={item.question}
+              id={`answer-${index + 1}`}
+              data-answer
+              aria-labelledby={`answer-heading-${index + 1}`}
+              className="pb-6"
+              style={{ borderBottom: '1px solid var(--border)' }}
+            >
+              <h3
+                id={`answer-heading-${index + 1}`}
+                className="text-xl font-bold mb-3"
+                style={{ color: 'var(--text)' }}
+              >
                 {item.question}
               </h3>
               <p className="leading-relaxed" style={{ color: 'var(--muted)' }}>
@@ -170,6 +218,7 @@ export default function AnswersPage() {
             { href: '/blog', label: 'Software engineering blog' },
             { href: '/bookmarks', label: 'Engineering bookmarks' },
             { href: '/ai-summary.json', label: 'AI-readable site summary' },
+            { href: '/llms.txt', label: 'llms.txt index for language models' },
           ].map((resource) => (
             <Link
               key={resource.href}
