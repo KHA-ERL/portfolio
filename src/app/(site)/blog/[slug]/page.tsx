@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { RecordArticleRead } from "@/components/RecordArticleRead";
 import { PortableTextRenderer } from "@/components/PortableTextRenderer";
 import { absoluteUrl, getJsonLd } from "@/lib/site";
 
@@ -71,6 +72,7 @@ export default async function BlogPostPage({
 
   return (
     <main className="max-w-4xl mx-auto px-6 py-16">
+      <RecordArticleRead slug={post.slug.current} />
       <Breadcrumbs
         items={[
           { label: "Blog", href: "/blog" },

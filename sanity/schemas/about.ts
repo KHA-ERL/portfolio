@@ -19,9 +19,17 @@ export default defineType({
     }),
     defineField({
       name: 'avatar',
-      title: 'Avatar Image',
+      title: 'Profile Photo',
       type: 'image',
       options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative Text',
+          type: 'string',
+          description: 'Describe the photo for screen readers.',
+        }),
+      ],
     }),
     defineField({
       name: 'bio',

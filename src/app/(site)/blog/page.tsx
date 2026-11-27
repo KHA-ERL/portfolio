@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { LastReadStatus } from "@/components/LastReadStatus";
 import { getPosts } from "@/lib/sanity.queries";
 import { samplePosts } from "@/lib/sample-data";
 import { absoluteUrl, getJsonLd } from "@/lib/site";
@@ -151,7 +152,7 @@ export default async function BlogPage({
                     className="text-sm text-left md:text-right"
                     style={{ color: "var(--muted)" }}
                   >
-                    {post.estimatedReadingTime ?? 3} min
+                    <LastReadStatus slug={post.slug.current} />
                   </div>
                 </div>
               </Link>

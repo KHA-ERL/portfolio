@@ -3,7 +3,8 @@ import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { PortableTextRenderer } from '@/components/PortableTextRenderer'
 import { getAbout } from '@/lib/sanity.queries'
 import { sampleAbout } from '@/lib/sample-data'
-import { getJsonLd, personJsonLd } from '@/lib/site'
+import { absoluteUrl, getJsonLd, personJsonLd } from '@/lib/site'
+import { urlFor } from '@/lib/utils'
 import type { AboutPage } from '@/types'
 import Image from "next/image";
 import {
@@ -154,17 +155,40 @@ export default async function AboutPage() {
   try {
     if (process.env.NEXT_PUBLIC_SANITY_PROJECT_ID) {
       const sanityAbout = await getAbout()
-      if (sanityAbout) about = sanityAbout
+
+      if (sanityAbout) {
+        // Fall back per field so a newly created, partially filled-in
+        // singleton doesn't blank out the existing page content.
+        about = {
+          ...sampleAbout,
+          ...sanityAbout,
+          name: sanityAbout.name || sampleAbout.name,
+          role: sanityAbout.role || sampleAbout.role,
+          bio: sanityAbout.bio?.length ? sanityAbout.bio : sampleAbout.bio,
+          skills: sanityAbout.skills?.length ? sanityAbout.skills : sampleAbout.skills,
+          socialLinks: sanityAbout.socialLinks?.length
+            ? sanityAbout.socialLinks
+            : sampleAbout.socialLinks,
+        }
+      }
     }
   } catch {
     // fallback
   }
 
+  const avatarSrc = about.avatar
+    ? urlFor(about.avatar).width(640).height(640).auto('format').url()
+    : '/aboutme.jpg'
+  const avatarAlt = about.avatar?.alt || `Photo of ${about.name || 'Michael Paul'}`
+  const personImage = avatarSrc.startsWith('http') ? avatarSrc : absoluteUrl(avatarSrc)
+
   return (
     <div className="max-w-5xl mx-auto px-6 py-16">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: getJsonLd(personJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: getJsonLd({ ...personJsonLd, image: personImage }),
+        }}
       />
       <Breadcrumbs items={[{ label: 'About', href: '/about' }]} />
 
@@ -172,11 +196,11 @@ export default async function AboutPage() {
       <div className="flex md:hidden justify-center mb-10">
         <div className="profile-photo">
           <Image
-            src="/aboutme.jpg"
-            alt="Michael Paul"
+            src={avatarSrc}
+            alt={avatarAlt}
             width={320}
             height={320}
-            priority
+            loading="eager"
             className="profile-photo-image"
           />
         </div>
@@ -232,11 +256,11 @@ export default async function AboutPage() {
             <div className="hidden md:flex flex-shrink-0 justify-center items-start">
               <div className="profile-photo">
                 <Image
-                  src="/aboutme.jpg"
-                  alt="Michael Paul"
+                  src={avatarSrc}
+                  alt={avatarAlt}
                   width={320}
                   height={320}
-                  priority
+                  loading="eager"
                   className="profile-photo-image"
                 />
               </div>

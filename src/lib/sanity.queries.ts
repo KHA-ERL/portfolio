@@ -120,7 +120,15 @@ export async function getFeaturedBookmarks(): Promise<Bookmark[]> {
 }
 
 export async function getAbout(): Promise<AboutPage | null> {
-  return client.fetch(aboutQuery)
+  return client.fetch(
+    aboutQuery,
+    {},
+    {
+      next: {
+        revalidate: 60,
+      },
+    }
+  )
 }
 
 export async function getProjects(): Promise<Project[]> {
